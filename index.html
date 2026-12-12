@@ -372,8 +372,24 @@ h1,h2,h3 {
     position: relative;
     border-radius: 18px;
     border: 1px solid rgba(229,193,88,.35);
-    background: #211522;
+    background:
+        radial-gradient(circle at 25% 20%, rgba(232,165,152,.25), transparent 38%),
+        linear-gradient(145deg, #302033, #17101f 65%, #3a2331);
     box-shadow: 0 15px 45px rgba(0,0,0,.35);
+    isolation: isolate;
+}
+
+.love-photo::before {
+    content: "♡";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: rgba(229,193,88,.22);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 100px;
+    pointer-events: none;
+    z-index: -1;
 }
 
 .love-photo img {
@@ -381,12 +397,89 @@ h1,h2,h3 {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform .8s ease;
+    transition: transform .8s ease, opacity .4s ease;
     pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.love-photo.has-photo img {
+    opacity: 1;
+}
+
+.love-photo:not(.has-photo) img {
+    opacity: 0;
 }
 
 .love-photo:hover img {
     transform: scale(1.08);
+}
+
+.photo-upload {
+    position: absolute;
+    z-index: 3;
+    top: 14px;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 13px;
+    border: 1px solid rgba(229,193,88,.65);
+    border-radius: 30px;
+    color: #fff8ed;
+    background: rgba(15,10,19,.78);
+    backdrop-filter: blur(10px);
+    font-size: 10px;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.photo-upload:hover {
+    background: rgba(167,124,55,.95);
+    color: #160f12;
+    transform: translateY(-2px);
+}
+
+.photo-upload input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.photo-placeholder {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 25px;
+    color: rgba(250,246,240,.9);
+    pointer-events: none;
+}
+
+.photo-placeholder b {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.photo-placeholder small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.love-photo.has-photo .photo-placeholder {
+    display: none;
 }
 
 .photo-caption {
@@ -718,6 +811,7 @@ footer p {
     .reason-front { font-size: 22px; }
     .reason-back { font-size: 18px; }
     .love-photo { width: 235px; height: 320px; }
+    .photo-upload { top: 10px; right: 10px; min-height: 36px; padding: 8px 10px; font-size: 9px; }
     .ticket-details { grid-template-columns: 1fr; }
     .ticket-details div { padding: 12px 0; }
     .music-player { width: 175px; right: 10px; bottom: 10px; }
@@ -848,60 +942,58 @@ footer p {
     <div class="gallery-wrapper" id="galleryWrapper">
         <div class="gallery-track" id="galleryTrack">
 
-            <div class="love-photo">
-                <img src="img1.jpg" alt="Our Memory 1">
-                <div class="photo-caption">
-                    <span>Our First Memory</span>
-                    <small>A moment to remember ♡</small>
-                </div>
+            <div class="love-photo" data-photo-slot="1">
+                <img alt="Our First Memory">
+                <div class="photo-placeholder"><b>Our First Memory</b><small>Choose a photo from your device</small><span>♡</span></div>
+                <label class="photo-upload">＋ Add Photo<input type="file" accept="image/*" aria-label="Upload our first memory"></label>
+                <div class="photo-caption"><span>Our First Memory</span><small>A moment to remember ♡</small></div>
             </div>
 
-            <div class="love-photo">
-                <img src="img2.jpg" alt="Our Memory 2">
-                <div class="photo-caption">
-                    <span>My Favourite Person</span>
-                    <small>Always you ♡</small>
-                </div>
+            <div class="love-photo" data-photo-slot="2">
+                <img alt="My Favourite Person">
+                <div class="photo-placeholder"><b>My Favourite Person</b><small>Choose a photo from your device</small><span>♡</span></div>
+                <label class="photo-upload">＋ Add Photo<input type="file" accept="image/*" aria-label="Upload favourite person photo"></label>
+                <div class="photo-caption"><span>My Favourite Person</span><small>Always you ♡</small></div>
             </div>
 
-            <div class="love-photo">
-                <img src="img3.jpg" alt="Our Memory 3">
-                <div class="photo-caption">
-                    <span>Beautiful Together</span>
-                    <small>My happy place ♡</small>
-                </div>
+            <div class="love-photo" data-photo-slot="3">
+                <img alt="Beautiful Together">
+                <div class="photo-placeholder"><b>Beautiful Together</b><small>Choose a photo from your device</small><span>♡</span></div>
+                <label class="photo-upload">＋ Add Photo<input type="file" accept="image/*" aria-label="Upload beautiful together photo"></label>
+                <div class="photo-caption"><span>Beautiful Together</span><small>My happy place ♡</small></div>
             </div>
 
-            <div class="love-photo">
-                <img src="img4.jpg" alt="Our Memory 4">
-                <div class="photo-caption">
-                    <span>Little Adventures</span>
-                    <small>More to come ♡</small>
-                </div>
+            <div class="love-photo" data-photo-slot="4">
+                <img alt="Little Adventures">
+                <div class="photo-placeholder"><b>Little Adventures</b><small>Choose a photo from your device</small><span>♡</span></div>
+                <label class="photo-upload">＋ Add Photo<input type="file" accept="image/*" aria-label="Upload little adventures photo"></label>
+                <div class="photo-caption"><span>Little Adventures</span><small>More to come ♡</small></div>
             </div>
 
-            <div class="love-photo">
-                <img src="img5.jpg" alt="Our Memory 5">
-                <div class="photo-caption">
-                    <span>My Forever</span>
-                    <small>And always ♡</small>
-                </div>
+            <div class="love-photo" data-photo-slot="5">
+                <img alt="My Forever">
+                <div class="photo-placeholder"><b>My Forever</b><small>Choose a photo from your device</small><span>♡</span></div>
+                <label class="photo-upload">＋ Add Photo<input type="file" accept="image/*" aria-label="Upload my forever photo"></label>
+                <div class="photo-caption"><span>My Forever</span><small>And always ♡</small></div>
             </div>
 
-            <div class="love-photo">
-                <img src="img6.jpg" alt="Our Memory 6">
-                <div class="photo-caption">
-                    <span>Our Story</span>
-                    <small>To be continued ♡</small>
-                </div>
+            <div class="love-photo" data-photo-slot="6">
+                <img alt="Our Story">
+                <div class="photo-placeholder"><b>Our Story</b><small>Choose a photo from your device</small><span>♡</span></div>
+                <label class="photo-upload">＋ Add Photo<input type="file" accept="image/*" aria-label="Upload our story photo"></label>
+                <div class="photo-caption"><span>Our Story</span><small>To be continued ♡</small></div>
             </div>
 
         </div>
     </div>
 
     <div class="gallery-hint">
-        ♡ AUTOMATICALLY SWIPING · TOUCH OR DRAG TO EXPLORE ♡
+        ♡ ADD YOUR PHOTOS FROM YOUR DEVICE · THEY STAY WHILE THIS PAGE IS OPEN ♡
     </div>
+    <p style="color:var(--muted);font-size:11px;line-height:1.8;margin:12px auto 0;max-width:520px;">
+        Your photos are shown privately in this browser tab only. They are not uploaded to the website or saved to the server.
+        If you refresh or leave the page, you will need to add them again.
+    </p>
 </section>
 
 <!-- REASONS -->
@@ -1246,6 +1338,57 @@ setInterval(updateCounter, 1000);
 const galleryTrack = document.getElementById("galleryTrack");
 const galleryWrapper = document.getElementById("galleryWrapper");
 
+/*
+  Local photo uploads:
+  Object URLs keep selected photos available only for this open page.
+  Nothing is sent to GitHub, a server, or any external service.
+*/
+const activePhotoUrls = [];
+
+galleryTrack.addEventListener("change", event => {
+    const input = event.target.closest('input[type="file"]');
+    if (!input) return;
+
+    const card = input.closest(".love-photo");
+    const slot = card.dataset.photoSlot;
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+        input.value = "";
+        return;
+    }
+
+    const matchingCards = galleryTrack.querySelectorAll(`.love-photo[data-photo-slot="${slot}"]`);
+    const previousUrl = card.querySelector("img").dataset.objectUrl;
+    if (previousUrl) {
+        URL.revokeObjectURL(previousUrl);
+        const oldIndex = activePhotoUrls.indexOf(previousUrl);
+        if (oldIndex !== -1) activePhotoUrls.splice(oldIndex, 1);
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    activePhotoUrls.push(objectUrl);
+
+    // Update both the visible card and its seamless-loop duplicate.
+    matchingCards.forEach(matchingCard => {
+        const image = matchingCard.querySelector("img");
+        image.src = objectUrl;
+        image.alt = file.name || "Uploaded memory";
+        image.dataset.objectUrl = objectUrl;
+        matchingCard.classList.add("has-photo");
+        matchingCard.querySelector(".photo-upload").firstChild.textContent = "↻ Change Photo";
+    });
+
+    measureGallery();
+});
+
+// Release temporary browser URLs when this page is closed or refreshed.
+window.addEventListener("pagehide", () => {
+    activePhotoUrls.forEach(url => URL.revokeObjectURL(url));
+});
+
 const originalCards = Array.from(galleryTrack.children);
 
 originalCards.forEach(card => {
@@ -1309,6 +1452,7 @@ galleryWrapper.addEventListener("pointerleave", () => {
 });
 
 galleryWrapper.addEventListener("pointerdown", event => {
+    if (event.target.closest(".photo-upload, input")) return;
     isDragging = true;
     dragStartX = event.clientX;
     dragStartOffset = galleryOffset;
@@ -1549,6 +1693,10 @@ window.addEventListener("resize", resizeStars);
 resizeStars();
 drawStars();
 
+</script>
+
+</body>
+</html>
 </script>
 
 </body>
